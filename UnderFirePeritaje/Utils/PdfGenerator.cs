@@ -429,13 +429,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(cell);
 
             //recuadro de la tabla
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f, paddingbottom:5, paddingtop:5, bBottom: 0.5f));            
+            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight:0.5f, paddingbottom:5, paddingtop:5, bBottom: 0.5f, fixedHeight: 87f));            
 
             table.WriteSelectedRows(0, -1, (doc.PageSize.Width / 2) + 100, doc.PageSize.Height - (marginTop + 317), writer.DirectContent);
 
@@ -451,39 +445,17 @@ namespace UnderFirePeritaje.Utils
             cell.Colspan = 5;
             table.AddCell(cell);
 
-
             table.AddCell(CreateCell("Funcionamiento", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
             table.AddCell(CreateCell("Falla del Medidor", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
             table.AddCell(CreateCell("Registrador", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
             table.AddCell(CreateCell("Cubierta", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
             table.AddCell(CreateCell("Sello Cubierta", bLeft: 0.5f, bBottom: 0.5f, bRight: 0.5f, horizontalAlignment: 1));
 
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, bRight: 0.5f, horizontalAlignment: 1));
-            
-
-            table.AddCell(CreateCell($"{this.execution.VisualFunction.Name}", bLeft: 0.5f,  paddingbottom: 5, horizontalAlignment: 1));
-            table.AddCell(CreateCell($"{this.execution.VisualMeterFailure.Name}", bLeft: 0.5f, paddingbottom: 5, horizontalAlignment: 1));
-            table.AddCell(CreateCell($"{this.execution.VisualRegistrator.Name}", bLeft: 0.5f,  paddingbottom: 5, horizontalAlignment: 1));
-            table.AddCell(CreateCell($"{this.execution.VisualCover.Name}", bLeft: 0.5f, paddingbottom: 5, horizontalAlignment: 1));
-            table.AddCell(CreateCell($"{this.execution.VisualSeal.Name}", bLeft: 0.5f, paddingbottom: 5, bRight: 0.5f, horizontalAlignment: 1));
-
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f,  horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f,  horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f,  horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f,  horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, bRight: 0.5f, horizontalAlignment: 1));
-
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bBottom: 0.5f, paddingbottom: 5,horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("", bLeft: 0.5f, bBottom: 0.5f, bRight: 0.5f, horizontalAlignment: 1));
-
-           
+            table.AddCell(CreateCell($"{this.execution.VisualFunction.Name}",       bLeft: 0.5f, bBottom: 0.5f, paddingtop: 25f, horizontalAlignment: 1, fixedHeight: 75f));
+            table.AddCell(CreateCell($"{this.execution.VisualMeterFailure.Name}",   bLeft: 0.5f, bBottom: 0.5f, paddingtop: 25f, horizontalAlignment: 1, fixedHeight: 75f));
+            table.AddCell(CreateCell($"{this.execution.VisualRegistrator.Name}",    bLeft: 0.5f, bBottom: 0.5f, paddingtop: 25f, horizontalAlignment: 1, fixedHeight: 75f));
+            table.AddCell(CreateCell($"{this.execution.VisualCover.Name}",          bLeft: 0.5f, bBottom: 0.5f, paddingtop: 25f, horizontalAlignment: 1, fixedHeight: 75f));
+            table.AddCell(CreateCell($"{this.execution.VisualSeal.Name}",           bLeft: 0.5f, bBottom: 0.5f, paddingtop: 25f, bRight: 0.5f, horizontalAlignment: 1, fixedHeight:75f));
             table.WriteSelectedRows(0, -1, marginLeft, doc.PageSize.Height - (marginTop + 420), writer.DirectContent);
 
 
@@ -501,13 +473,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(cell);
 
             //reacuadro de la tabla
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f));
-            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f, paddingbottom: 5, paddingtop: 5, bBottom: 0.5f));
+            table.AddCell(CreateCell("\r\n", bLeft: 0.5f, bRight: 0.5f, paddingbottom: 5, paddingtop: 5, bBottom: 0.5f, fixedHeight: 86f));
 
             table.WriteSelectedRows(0, -1, (doc.PageSize.Width / 2) + 100, doc.PageSize.Height - (marginTop + 420), writer.DirectContent);
 
