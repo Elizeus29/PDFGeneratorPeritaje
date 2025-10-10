@@ -26,7 +26,7 @@ namespace UnderFirePeritaje.Utils
         Document doc = new Document(PageSize.LETTER, marginLeft, marginRight, marginTop, marginBottom);
               
         private bool useDocNumberForFileName = false;
-        private DateTime printDate = new DateTime();
+        private DateTime printDate = DateTime.Now;
 
 
         public PdfGenerator(Execution exec)
@@ -161,10 +161,10 @@ namespace UnderFirePeritaje.Utils
         }
         public void CreateTableImage4(Document doc)
         {
-            iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(ObtenerRutaInstalacion() + @"\Assets\img\firma.png");
+            iTextSharp.text.Image img = iTextSharp.text.Image.GetInstance(ObtenerRutaInstalacion() + @"\Assets\img\firma_joseluis.png");
             img.BorderWidth = 0;
-            img.ScalePercent(60);
-            img.SetAbsolutePosition(250, 79);
+            img.ScalePercent(27);
+            img.SetAbsolutePosition(260, 69);
 
             doc.Add(img);
         }
@@ -183,10 +183,9 @@ namespace UnderFirePeritaje.Utils
             PdfPTable table = new PdfPTable(2);
             table.TotalWidth = doc.PageSize.Width - 300;
 
-            string docnumber = "100000";
 
             table.AddCell(CreateCell("INFORME DE PERITAJE", 2, 8, 14, paddingright: 20, style: 1));
-            table.AddCell(CreateCell($"23456789", horizontalAlignment: 1, fontSize: 8.5f, style: 1,
+            table.AddCell(CreateCell($"{this.execution.Meter.Id} - {printDate.Date.Year.ToString()}", horizontalAlignment: 1, fontSize: 8.5f, style: 1,
                                       bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f, bLeft: 0.5f));
 
             table.WriteSelectedRows(0, -1, marginLeft + 117, doc.PageSize.Height - marginTop + 15, writer.DirectContent);
@@ -220,7 +219,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell($": {this.execution.Meter.Model}", bRight: 0.5f, paddingtop: 5f));
 
             table.AddCell(CreateCell("Tipo", bLeft: 0.5f, paddingtop: 5f));
-            table.AddCell(CreateCell($": {this.execution.Meter.Type}", bRight: 0.5f, paddingtop: 5f));
+            table.AddCell(CreateCell($": {this.execution.Meter.Type.GetDisplayName()}", bRight: 0.5f, paddingtop: 5f));
 
             table.AddCell(CreateCell("N° de serie", bLeft: 0.5f, paddingtop: 5f));
             table.AddCell(CreateCell($": {this.execution.Meter.Series}", bRight: 0.5f, paddingtop: 5f));            
@@ -246,11 +245,11 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell("Dígitos (Ent: Deci)", bLeft: 0.5f, paddingtop: 5f));
             table.AddCell(CreateCell($": {this.execution.Meter.Digits}", bRight: 0.5f, paddingtop: 5f));
 
-            table.AddCell(CreateCell("Estado del Medidor", bLeft: 0.5f));
-            table.AddCell(CreateCell($": {this.execution.Meter.Status}", bRight: 0.5f));
+            table.AddCell(CreateCell("Estado del Medidor", bLeft: 0.5f, paddingtop: 5f));
+            table.AddCell(CreateCell($": {this.execution.Meter.Status}", bRight: 0.5f, paddingtop: 5f));
 
             table.AddCell(CreateCell("Registro (kWh)", bLeft: 0.5f, paddingtop: 5f));
-            table.AddCell(CreateCell($": {this.execution.Meter.Register}", bRight: 0.5f, paddingtop: 5f));      //falta este campo       
+            table.AddCell(CreateCell($": {this.execution.Meter.Register}", bRight: 0.5f, paddingtop: 5f));            
             
             table.AddCell(CreateCell("Año de fabricación", bLeft: 0.5f, paddingtop: 5f));
             table.AddCell(CreateCell($": {this.execution.Meter.ManufacturedYear}", bRight: 0.5f, paddingtop: 5f));
@@ -282,7 +281,7 @@ namespace UnderFirePeritaje.Utils
 
 
 
-            table.WriteSelectedRows(0, -1, marginLeft, doc.PageSize.Height - (marginTop + 257), writer.DirectContent);
+            table.WriteSelectedRows(0, -1, marginLeft, doc.PageSize.Height - (marginTop + 260), writer.DirectContent);
         }
 
         public void CreateTable3Monophasic(PdfWriter writer)
@@ -298,7 +297,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell($": {this.execution.Meter.ClientNumber}", bRight: 0.5f));
 
             table.AddCell(CreateCell("Dirección del Cliente", bLeft: 0.5f, paddingtop: 6f));           
-            table.AddCell(CreateCell($": {this.execution.Meter.ClienteAddress}", bRight: 0.5f, paddingtop: 6f));
+            table.AddCell(CreateCell($": {this.execution.Meter.ClienteAddress.Substring(0,34)}", bRight: 0.5f, paddingtop: 6f));
 
             table.AddCell(CreateCell("Comuna", bLeft: 0.5f, paddingtop: 6f));           
             table.AddCell(CreateCell($": {this.execution.Meter.ClientCommune}", bRight: 0.5f, paddingtop: 6f));
@@ -309,7 +308,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell("Solicitado por", bLeft: 0.5f, paddingtop: 6f));           
             table.AddCell(CreateCell($": {this.execution.Meter.Batch.Client.Name}", bRight: 0.5f, paddingtop: 6f)); //falta este campo
 
-            table.AddCell(CreateCell("Contratista", bLeft: 0.5f, bBottom: 0.5f, paddingtop: 6f));
+            table.AddCell(CreateCell("Colaborador", bLeft: 0.5f, bBottom: 0.5f, paddingtop: 6f));
             table.AddCell(CreateCell($": {this.execution.Meter.Provider}", bRight: 0.5f, bBottom: 0.5f, paddingtop: 6f)); //falta este campo
 
             table.WriteSelectedRows(0, -1, (doc.PageSize.Width / 2) + 7, doc.PageSize.Height - HeaderHeight + 15, writer.DirectContent);
@@ -325,16 +324,16 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(cell);
 
             table.AddCell(CreateCell("N° de Informe", bLeft: 0.5f));
-            table.AddCell(CreateCell($": {this.execution.Meter.Id}", bRight: 0.5f));  //revisar donde está
+            table.AddCell(CreateCell($": {this.execution.Meter.Id}", bRight: 0.5f));  
 
             table.AddCell(CreateCell("N° de Solicitud", bLeft: 0.5f, paddingtop: 6f));
             table.AddCell(CreateCell($": {this.execution.Meter.Batch.UniqueIdentifier}", bRight: 0.5f, paddingtop: 6f));  //revisar donde está
 
             table.AddCell(CreateCell("Fecha de Solicitud", bLeft: 0.5f, paddingtop: 6f)); 
-            table.AddCell(CreateCell($": {this.execution.Meter.Batch.Id}", bRight: 0.5f, paddingtop: 6f)); //revisar donde está
+            table.AddCell(CreateCell($": {this.execution.Meter.Batch.RequestDate.Value.ToShortDateString()}", bRight: 0.5f, paddingtop: 6f)); //revisar donde está
 
             table.AddCell(CreateCell("Fecha de Emisión", bLeft: 0.5f, bBottom: 0.5f, paddingtop: 6f));
-            table.AddCell(CreateCell(": 30/04/2025", bRight: 0.5f, bBottom: 0.5f, paddingtop: 6f)); //revisar donde está
+            table.AddCell(CreateCell($": {printDate.ToShortDateString()}", bRight: 0.5f, bBottom: 0.5f, paddingtop: 6f)); //revisar donde está
 
             table.WriteSelectedRows(0, -1, (doc.PageSize.Width / 2) + 7, doc.PageSize.Height - (HeaderHeight + 100), writer.DirectContent);
         }
@@ -352,7 +351,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell($": RE N°1480 SEC", bRight: 0.5f));
 
             table.AddCell(CreateCell("Norma Utilizada E. Activa", bLeft: 0.5f, paddingtop: 6f));
-            table.AddCell(CreateCell($": IEC 62053-21", bRight: 0.5f, paddingtop: 6f));
+            table.AddCell(CreateCell($": {this.execution.Meter.Type.GetNormByMeterType()}", bRight: 0.5f, paddingtop: 6f));
 
             table.AddCell(CreateCell("Norma Utilizada E. Reactiva", bLeft: 0.5f, paddingtop: 6f));
             table.AddCell(CreateCell($": N/A", bRight: 0.5f, paddingtop: 6f));
@@ -363,7 +362,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell("Temperatura y Humedad", bLeft: 0.5f, bBottom: 0.5f, paddingtop: 6f));
             table.AddCell(CreateCell($": 23° \u00B1 2°C  30-70% HR", bRight: 0.5f, bBottom: 0.5f, paddingtop: 6f));
 
-            table.WriteSelectedRows(0, -1, (doc.PageSize.Width / 2) + 7, doc.PageSize.Height - (HeaderHeight + 183), writer.DirectContent);
+            table.WriteSelectedRows(0, -1, (doc.PageSize.Width / 2) + 7, doc.PageSize.Height - (HeaderHeight + 184), writer.DirectContent);
         }
 
 
@@ -379,9 +378,9 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(cell);
 
 
-            table.AddCell(CreateCell("Ensayo Punto 8.1 \r\n IEC 62053-21", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
+            table.AddCell(CreateCell($"Ensayo Punto 8.1 \r\n {this.execution.Meter.Type.GetNormByMeterType()}", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
             table.AddCell(CreateCell("Resultado", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
-            table.AddCell(CreateCell("Ensayo Punto 8.3 \r\n IEC 62053-21", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
+            table.AddCell(CreateCell($"Ensayo Punto 8.3 \r\n {this.execution.Meter.Type.GetNormByMeterType()}", bLeft: 0.5f, bBottom: 0.5f, horizontalAlignment: 1));
             table.AddCell(CreateCell("Resultado", bLeft: 0.5f, bBottom: 0.5f, bRight: 0.5f, horizontalAlignment: 1));
 
             table.AddCell(CreateCell("Límites del Error  \r\n (% * lb)", bLeft: 0.5f, bBottom: 0.5f,horizontalAlignment:1));
@@ -537,11 +536,11 @@ namespace UnderFirePeritaje.Utils
             table.TotalWidth = doc.PageSize.Width - marginRight;
 
             table.AddCell(CreateCell("Código", 1, bLeft: 0.5f, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
-            table.AddCell(CreateCell("F-EIE-01-3", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
+            table.AddCell(CreateCell("F-EIE-01-P", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
             table.AddCell(CreateCell("Versión", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
-            table.AddCell(CreateCell("1.4", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
+            table.AddCell(CreateCell("1.0", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
             table.AddCell(CreateCell("Fecha del formato", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
-            table.AddCell(CreateCell("12.09.2019", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
+            table.AddCell(CreateCell("29.04.2021", 1, bTop: 0.5f, bRight: 0.5f, bBottom: 0.5f));
 
 
             table.WriteSelectedRows(0, -1, marginLeft, doc.PageSize.Height - (marginTop + 625), writer.DirectContent);
