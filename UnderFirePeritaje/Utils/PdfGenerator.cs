@@ -274,7 +274,7 @@ namespace UnderFirePeritaje.Utils
             table.AddCell(CreateCell($": {this.execution.WorkTable.Name} / {this.execution.WorkTable.ModelBrand}", bRight: 0.5f));
 
             table.AddCell(CreateCell("N° Serie / Clase Exactitud (%)", bLeft: 0.5f, paddingtop: 5f));
-            table.AddCell(CreateCell($": {this.execution.WorkTable.Series} /{this.execution.WorkTable.ExactClass}", bRight: 0.5f, paddingtop: 5f)); //falta numero de serie
+            table.AddCell(CreateCell($": {this.execution.WorkTable.Series} / {this.execution.WorkTable.ExactClass}", bRight: 0.5f, paddingtop: 5f)); //falta numero de serie
 
             table.AddCell(CreateCell("N° de Certificado / Emisor", bLeft: 0.5f, bBottom: 0.5f, paddingtop: 5f));
             table.AddCell(CreateCell($": {this.execution.WorkTable.CertNumber} / {this.execution.WorkTable.CertIssuer}", bRight: 0.5f, bBottom: 0.5f, paddingtop: 5f)); //falta emisor y n de certificado

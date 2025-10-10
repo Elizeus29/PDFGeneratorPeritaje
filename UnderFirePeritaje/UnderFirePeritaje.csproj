@@ -25,6 +25,9 @@
     <Content Include="Assets\img\firma.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Assets\img\firma_joseluis.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Assets\img\keyicon.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
